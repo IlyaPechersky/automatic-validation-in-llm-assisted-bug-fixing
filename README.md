@@ -15,8 +15,10 @@ The thesis draft is written in Typst. The current materials include the Introduc
 Compile the draft from the repository root:
 
 ```bash
-typst compile thesis/main.typ thesis/main.pdf
+typst compile --root . thesis/main.typ releases/thesis-draft-YYYY-MM-DD.pdf
 ```
+
+Compiled snapshots are stored in `releases/`.
 
 ## Template
 

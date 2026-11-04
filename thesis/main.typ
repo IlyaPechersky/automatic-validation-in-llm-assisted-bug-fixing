@@ -2,7 +2,7 @@
 
 #show: thesis.with(
   abstract: [This thesis investigates whether externally enforced validation improves the reliability of tool-using language-model agents in repository-level bug fixing.],
-  font-family: "Liberation Serif",
+  font-family: "Times New Roman",
   font-size: 12pt,
 )
 
