@@ -58,6 +58,32 @@ The primary reproduction policy will not use the reference patch to construct, r
 
 All conditions will use the same model version, prompting outside the treatment instructions, tool access, context allowance and task-level ceilings. Repeated runs will be paired by task and run index. The final patch and decision will be frozen before evaluation in a clean environment. Check results from the withheld suite will never trigger another repair attempt. Network restrictions and removal of local Git history beyond the required base state will reduce opportunities to retrieve upstream fixes; they cannot establish that the model has never encountered the task.
 
+#figure(
+  block(
+    width: 100%,
+    inset: 10pt,
+    stroke: 0.6pt,
+  )[
+    #set par(first-line-indent: 0pt, leading: 0.5em, spacing: 0.7em)
+    #grid(
+      columns: (1fr, auto, 1fr, auto, 1fr),
+      column-gutter: 5pt,
+      align: center + horizon,
+      [*Repair agent* \ Candidate patch],
+      [→],
+      [*Controller* \ Development checks],
+      [→],
+      [*Frozen output* \ Patch and decision],
+    )
+    #v(8pt)
+    #align(center)[Failed checks → diagnostic feedback → revision within budget]
+    #line(length: 100%, stroke: 0.4pt)
+    #align(center)[*Separate evaluation:* frozen output → clean environment → withheld suite]
+  ],
+  kind: image,
+  caption: [Development-time control and the withheld evaluation boundary. Withheld results never return to the repair loop.],
+) <validation-workflow>
+
 The main comparison estimates the effect of the complete acceptance policy, including the feedback and retries it causes. It does not isolate a pure filtering effect, because rejecting a candidate can change subsequent search. A secondary analysis of frozen candidate patches, evaluated against several check sets without further repair, will examine filtering separately. Costs of reproduction-test construction will be included in the policy that requires it, with setup costs reported separately from per-run costs where tests are reused.
 
 == Expected Contribution and Boundaries

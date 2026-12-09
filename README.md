@@ -1,140 +1,38 @@
 # Automatic Validation in LLM-Assisted Bug Fixing
 
-Working materials for a master's thesis on the effect of externally enforced validation on tool-using language-model agents that repair repository-level bugs.
+Master's thesis working materials on externally enforced validation for tool-using language-model agents repairing repository-level issues.
 
-The thesis draft is written in Typst. The current materials include the Introduction, Literature Review, bibliography, and a preliminary study design.
+## Chapter submission
 
-## Repository layout
+The current submission contains Chapter 1 (Introduction), Chapter 2 (Literature Review), and cited references. It establishes a proposed study; no repair experiments or empirical findings are reported.
 
-- `thesis/` — Typst source for the thesis draft;
-- `docs/preliminary-study-design.md` — experimental constraints and initial configurations;
-- `example/`, `lib.typ`, and `typst.toml` — Innopolis University Typst thesis-template materials.
+- [Chapters 1 and 2, combined PDF](releases/chapters-1-2-2026-12-09.pdf)
+- [Chapter 1: Introduction](releases/chapter-1-introduction-2026-12-09.pdf)
+- [Chapter 2: Literature Review](releases/chapter-2-literature-review-2026-12-09.pdf)
+
+## Sources and study design
+
+- `thesis/chapters/` — English chapter sources in Typst.
+- `thesis/refs.bib` — 32 cited publications and preprints, with primary links or DOIs.
+- `docs/preliminary-study-design.md` — acceptance policies, information boundary, reproduction-test rules, resource accounting and planned analysis.
+- `docs/review/literature-matrix-corrected.csv` — all 35 entries from the literature matrix, with primary sources and verification notes.
+- `docs/review/source-audit.md` — bibliographic corrections, source-use boundaries and version policy.
+- `docs/review/submission-check.md` — build and document checks for this submission.
+
+The review is a focused narrative synthesis, not an exhaustive systematic review. Source-identity verification is distinguished from peer-review status and from validation of every claim in an entire paper.
 
 ## Build
 
-Compile the draft from the repository root:
+Run from the repository root with Typst (checked with 0.15.1) and Times New Roman installed:
 
 ```bash
-typst compile --root . thesis/main.typ releases/thesis-draft-YYYY-MM-DD.pdf
+typst compile --root . thesis/main.typ releases/chapters-1-2-2026-12-09.pdf
+typst compile --root . --input chapter=1 thesis/main.typ releases/chapter-1-introduction-2026-12-09.pdf
+typst compile --root . --input chapter=2 thesis/main.typ releases/chapter-2-literature-review-2026-12-09.pdf
 ```
 
-Compiled snapshots are stored in `releases/`.
+The default entry point includes both chapters. An individual Chapter 2 build retains its chapter number. Each output includes the references cited in that output.
 
-## Template
+## Layout
 
-The document layout is based on the [Innopolis University Typst thesis template](https://github.com/Sh3b0/innopolis-thesis).
-
-1. Import this template from [lib.typ](./lib.typ) (if working offline) or from [Typst Universe](https://typst.app/universe/package/modern-innopolis-thesis).
-
-    ```typst
-    #import "@preview/modern-innopolis-thesis:0.1.2": *
-    ```
-
-1. Start with a title page (optional)
-
-    ```typst
-    #title-page(
-        program-code: "09.04.01",
-        program-ru: "Информатика и вычислительная техника",
-        program-en: "Computer Science",
-        work-ru: "МАГИСТЕРСКАЯ ДИССЕРТАЦИЯ",
-        work-en: "MASTER GRADUATE THESIS",
-        specialty-ru: "Анализ данных и искусственный интеллект",
-        specialty-en: "Data Analysis and Artificial Intelligence",
-        topic-ru: "Применение существующих бизнес-моделей к продуктам, созданным на платформе Telegram",
-        topic-en: "Application of existing business models to product on Telegram platform",
-        author-ru: "Иванов Иван Иванович",
-        author-en: "Ivanov Ivan Ivanovich",
-        supervisor-ru: "Иванов Иван Иванович",
-        supervisor-en: "Ivanov Ivan Ivanovich",
-        consultants: "Иванов Иван Иванович / Ivanov Ivan Ivanovich",
-        year: "2025"
-    )
-    ```
-
-1. Show the main document (recommended [external font](https://www.fonts.uprock.ru/fonts/tempora-lgc-uni))
-
-    ```typst
-    #show: thesis.with(
-        abstract: lorem(100),
-        font-family: "Liberation Serif",
-        font-size: 14pt,
-        chap-title-size: 30pt,
-        h1-size: 35pt,
-        h2-size: 20pt,
-        h3-size: 17pt,
-    )
-    ```
-
-1. Write chapters using the regular Typst syntax
-
-    ```typst
-    = Introduction <intro>
-    #lorem(100)
-    
-    == Section
-    ...
-    
-    === Subsection
-    ...
-
-    = Methodology <method>
-    ...
-
-    = Implementation <impl>
-    ...
-    
-    = Evaluation and Discussion <eval>
-    ...
-    
-    = Conclusion <concl>
-    ...
-
-    ```
-
-1. Finalize with appendices (optional) and bibliography (read from a BibTex file).
-
-    ```typst
-    #bibliography(
-        title: "Bibliography cited",
-        "refs.bib"
-    )
-    
-    #show: appendix
-    
-    = Extra Stuff
-    
-    #lorem(100)
-    
-    = Even More Extra Stuff
-    
-    #lorem(100)
-    ```
-
-## Additional features
-
-1. Method for working with captions with different representations in outlines/page headers.
-
-    ```typst
-    #flex-title([Real figure/table/section title], [Alternative title to appear in page headers and outlines])
-    ```
-
-1. Simple formatted blocks for some math-related elements.
-
-    ```typst
-    #theorem[ #lorem(100), ] <thm>
-    
-    #proof[ I'm a (very short) proof. ]
-    
-    #lemma[ I'm a lemma. ]
-    
-    #corollary[ I include a reference to #link(<thm>)[Theorem 1] ]
-    
-    #proposition[ I'm a proposition. ]
-    
-    #remark[ I'm a remark. ]
-    
-    #definition[ I'm a definition. ]
-    
-    #example[ I'm an example. ]
-    ```
+`lib.typ`, `typst.toml`, `example/` and `thumbnail.png` derive from the [Innopolis University Typst thesis template](https://typst.app/universe/package/modern-innopolis-thesis/). The shared template supports configurable paragraph spacing, conditional figure/table lists and unnumbered reference headings. Unrelated example material is not included in the chapter submission.

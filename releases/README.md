@@ -1,15 +1,15 @@
-# Compiled thesis snapshots
+# Compiled chapter submissions
 
-This directory stores versioned PDF snapshots of the thesis draft. A snapshot name follows the pattern `thesis-draft-YYYY-MM-DD.pdf`, using the date on which it was compiled.
+## Current files
 
-To create a new snapshot from the repository root:
+- `chapters-1-2-2026-12-09.pdf` — combined Introduction, Literature Review and 32 cited references; 18 pages.
+- `chapter-1-introduction-2026-12-09.pdf` — separate Chapter 1 with its cited references; 8 pages.
+- `chapter-2-literature-review-2026-12-09.pdf` — separate Chapter 2 with its cited references; 13 pages.
 
-```bash
-typst compile --root . thesis/main.typ releases/thesis-draft-YYYY-MM-DD.pdf
-```
+All three PDFs were compiled on 9 December 2026. Individual chapter outputs contain only their own cited references. Page counts include front matter and references.
 
-The `--root .` option permits the main Typst document to import the shared template file at the repository root. Before committing a snapshot, confirm that Typst completes without errors, inspect the page count with `pdfinfo`, and extract text with `pdftotext` to check that the expected chapters and references are present.
+Build commands and font requirements are in the repository README. Validation evidence is in `docs/review/submission-check.md`.
 
-## Current snapshot
+## Earlier snapshot
 
-- `thesis-draft-2026-11-04.pdf` — Introduction and Literature Review draft.
+`thesis-draft-2026-11-04.pdf` is retained as the earlier draft and is superseded by the current chapter submission.

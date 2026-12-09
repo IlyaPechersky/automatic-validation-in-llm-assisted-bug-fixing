@@ -198,6 +198,8 @@
   abstract: [],
   font-size: 14pt,
   font-family: "Liberation Serif",
+  par-leading: 1.5em,
+  par-spacing: 1.5em,
   chap-title-size: 30pt,
   h1-size: 35pt,
   h2-size: 20pt,
@@ -219,10 +221,10 @@
     ),
   )
   set par(
-    leading: 1.5em,
+    leading: par-leading,
     first-line-indent: 1.25cm,
     justify: true,
-    spacing: 1.5em,
+    spacing: par-spacing,
   )
 
   set quote(block: true)
@@ -236,11 +238,11 @@
   let current-h() = {
     let elems = query(selector(heading).after(here()))
     if elems.len() != 0 and elems.first().location().page() == here().page() {
-      return [#numbering-h(elems.first()) #elems.first().body]
+      return if elems.first().numbering == none { elems.first().body } else { [#numbering-h(elems.first()) #elems.first().body] }
     } else {
       elems = query(selector(heading).before(here()))
       if elems.len() != 0 {
-        return [#numbering-h(elems.last()) #elems.last().body]
+        return if elems.last().numbering == none { elems.last().body } else { [#numbering-h(elems.last()) #elems.last().body] }
       }
     }
     return ""
@@ -291,6 +293,7 @@
   )
   pagebreak()
 
+  context if query(figure.where(kind: image)).len() > 0 {
   outline(
     target: figure.where(kind: image),
     indent: auto,
@@ -298,12 +301,17 @@
   )
   pagebreak()
 
+  }
+
+  context if query(figure.where(kind: table)).len() > 0 {
   outline(
     target: figure.where(kind: table),
     indent: auto,
     title: [\ \ #text(size: h1-size)[List of Tables] #linebreak() #linebreak()],
   )
   pagebreak()
+
+  }
 
   // ----------------------<< abstract >>--------------------------------------
   [#set par(justify: true)]
@@ -345,7 +353,7 @@
     counter(figure.where(kind: image)).update(0)
 
     pagebreak(weak: true)
-    if it.body == [Bibliography cited] {
+    if it.body == [Bibliography cited] or it.body == [References] {
       align(left)[
         \ #it.body
       ]
